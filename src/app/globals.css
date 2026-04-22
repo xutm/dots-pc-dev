@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --dd-accent: #4fcfbc;
+  --dd-accent-hover: #38b09e;
+  --dd-accent-light: rgba(79, 207, 188, 0.10);
+  --dd-accent-dark: rgba(25, 124, 111, 0.92);
+  --dd-text: #1a1a1a;
+  --dd-text-secondary: rgba(20, 20, 20, 0.55);
+  --dd-text-tertiary: rgba(20, 20, 20, 0.32);
+  --dd-glass: #ffffff;
+  --dd-glass-strong: #ffffff;
+  --dd-glass-solid: #ffffff;
+  --dd-blur: blur(0px);
+  --dd-radius: 16px;
+  --dd-radius-lg: 24px;
+  --dd-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --dd-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --dd-font: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dd-accent: #4fcfbc;
+  --color-dd-accent-hover: #38b09e;
+  --color-dd-accent-light: rgba(79, 207, 188, 0.10);
+  --color-dd-accent-dark: rgba(25, 124, 111, 0.92);
+  --color-dd-text: #1a1a1a;
+  --color-dd-text-secondary: rgba(20, 20, 20, 0.55);
+  --color-dd-text-tertiary: rgba(20, 20, 20, 0.32);
+  --color-dd-glass: #ffffff;
+  --color-dd-glass-strong: #ffffff;
+  --color-dd-glass-solid: #ffffff;
+  --color-dd-border: rgba(20, 20, 20, 0.06);
+  --color-dd-sidebar-bg: #f9f9f9;
+}
+
+body {
+  background: #ffffff;
+  color: var(--dd-text);
+  font-family: var(--dd-font);
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 20, 0.2);
+}
+
+/* Clean surface utility */
+.glass {
+  background: #ffffff;
+}
+.glass-strong {
+  background: #ffffff;
+}
+
+/* Typing indicator animation */
+@keyframes bounce-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+.typing-dot {
+  animation: bounce-dot 1.3s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Message bubble entrance */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.bubble-enter {
+  animation: bubble-in 0.28s ease;
+}
+
+/* Thinking shimmer: left-to-right sweep */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.thinking-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 20, 0.35) 0%,
+    rgba(20, 20, 20, 0.35) 35%,
+    rgba(20, 20, 20, 0.7) 50%,
+    rgba(20, 20, 20, 0.35) 65%,
+    rgba(20, 20, 20, 0.35) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 2s ease-in-out infinite;
+}
+
+/* Form expand animation */
+@keyframes form-expand {
+  from {
+    opacity: 0;
+    max-height: 60px;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+/* Slogan flip animation (airport-style) */
+@keyframes slogan-flip-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Markdown content styling */
+.prose-dd {
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+.prose-dd p { margin-bottom: 0.75em; }
+.prose-dd p:last-child { margin-bottom: 0; }
+.prose-dd ul { padding-left: 1.5em; margin-bottom: 0.75em; list-style-type: disc; }
+.prose-dd ol { padding-left: 1.5em; margin-bottom: 0.75em; list-style-type: decimal; }
+.prose-dd li { margin-bottom: 0.25em; }
+.prose-dd li::marker { color: var(--dd-text); }
+.prose-dd h1 { font-size: 1.5em; font-weight: 700; margin-bottom: 0.5em; margin-top: 1em; }
+.prose-dd h2 { font-size: 1.25em; font-weight: 600; margin-bottom: 0.5em; margin-top: 0.75em; }
+.prose-dd h3 { font-size: 1.1em; font-weight: 600; margin-bottom: 0.4em; margin-top: 0.75em; }
+.prose-dd blockquote { border-left: 3px solid rgba(20,20,20,0.15); padding-left: 1em; margin: 0.75em 0; color: var(--dd-text-secondary); }
+.prose-dd a { color: var(--dd-accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+.prose-dd strong { font-weight: 600; }
+.prose-dd hr { border: none; border-top: 1px solid rgba(20,20,20,0.1); margin: 1em 0; }
+.prose-dd code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.prose-dd pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-bottom: 0.75em;
+}
+.prose-dd pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+}
+
+/* Phone-sized markdown — compact spacing for mobile bubbles */
+.prose-phone {
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+}
+.prose-phone p { margin: 0 0 2px; }
+.prose-phone p:last-child { margin-bottom: 0; }
+.prose-phone ul { padding-left: 1.1em; margin: 1px 0 2px; list-style-type: disc; }
+.prose-phone ol { padding-left: 1.1em; margin: 1px 0 2px; list-style-type: decimal; }
+.prose-phone li { margin: 0; padding: 0; line-height: 1.4; }
+.prose-phone li > p { margin: 0; }
+.prose-phone li::marker { color: rgba(10,10,10,.4); }
+.prose-phone h1,
+.prose-phone h2,
+.prose-phone h3 { font-weight: 600; margin: 3px 0 1px; }
+.prose-phone blockquote { border-left: 2px solid rgba(10,10,10,0.1); padding-left: 0.7em; margin: 2px 0; color: rgba(10,10,10,.5); }
+.prose-phone a { color: var(--dd-accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+.prose-phone strong { font-weight: 600; }
+.prose-phone hr { border: none; border-top: 1px solid rgba(10,10,10,0.08); margin: 4px 0; }
+.prose-phone code {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+.prose-phone pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 0.5em 0.7em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 2px 0;
+  font-size: 0.82em;
+}
+.prose-phone pre code {
+  background: none;
+  padding: 0;
+}
